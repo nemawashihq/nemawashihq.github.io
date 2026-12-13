@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>nemawashi: a day inside an open-source team</title>
+<meta name="description" content="An imagined day on an open-source team, written by AI from the project's merged pull requests, for newcomers.">
+<style>
+:root{--bg:#0f1115;--panel:#171a21;--fg:#e8eaf0;--muted:#9aa3b2;--rule:#2a2f3a;--accent:#8fb4ff;--ok:#7fd1a5;--warn:#f0b86e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--rule);padding:18px 0}
+header b{font-size:20px;letter-spacing:.3px}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.15;margin:44px 0 12px}
+.lede{color:var(--muted);font-size:19px;margin:0 0 8px}
+.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:13px;letter-spacing:.5px;color:var(--muted);text-transform:uppercase}
+.clock{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 8px}
+.clock a{font-family:ui-monospace,Consolas,monospace;font-size:13px;color:var(--fg);text-decoration:none;border:1px solid var(--rule);border-radius:999px;padding:6px 14px}
+.clock a:hover{border-color:var(--accent)}
+.scene{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:22px 24px;margin:18px 0}
+.scene h2{margin:6px 0 10px;font-size:24px}
+.agenda{border-left:3px solid var(--rule);padding-left:12px;margin:0 0 14px;color:var(--fg)}
+.agenda b{color:var(--fg)}
+.empty{border:1px dashed var(--rule);border-radius:10px;padding:14px 16px;color:var(--muted);font-size:15px}
+.roles{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0 0;font-size:14px;color:var(--muted)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+section.info{margin:40px 0}
+section.info h3{font-size:20px;margin:0 0 8px}
+ul{padding-left:20px}
+a{color:var(--accent)}
+footer{border-top:1px solid var(--rule);margin-top:48px;padding:20px 0 40px;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><b>nemawashi</b> <span class="mono">&nbsp;根回し</span></div></header>
+<main class="wrap">
+<h1>A day inside an open-source team</h1>
+<p class="lede">An imagined day on a real project's team, written by AI from its merged pull requests, for newcomers. Every change links to its pull request.</p>
+<p class="mono">The first projects are being invited now</p>
+
+<nav class="clock" aria-label="The day">
+<a href="#arrive">09:25 Arrive</a><a href="#standup">09:30 Standup</a><a href="#demo">14:00 Demo</a><a href="#retro">16:30 Retro</a><a href="#close">17:00 Head home</a>
+</nav>
+<div class="roles"><span>Each day can be read as:</span>
+<span><span class="dot" style="background:var(--accent)"></span>Developer</span>
+<span><span class="dot" style="background:var(--ok)"></span>Engineering Manager</span>
+<span><span class="dot" style="background:var(--warn)"></span>Team Lead</span></div>
+
+<article class="scene" id="arrive">
+<div class="mono">09:25 · Arrive</div><h2>Arrive</h2>
+<p class="agenda"><b>Purpose:</b> today’s merged work at a glance.</p>
+<div class="empty">Filled in from the project's merged pull requests, once its maintainers say yes.</div>
+</article>
+
+<article class="scene" id="standup">
+<div class="mono">09:30 · Standup</div><h2>Standup</h2>
+<p class="agenda"><b>Purpose:</b> sync on what merged, what’s at risk and what’s next.<br><b>Agenda:</b> merged since last standup · risks and open questions · next up</p>
+<div class="empty">Voices by area of the code (never by person's name), and a choice of first tasks for a newcomer.</div>
+</article>
+
+<article class="scene" id="demo">
+<div class="mono">14:00 · Demo</div><h2>Demo</h2>
+<p class="agenda"><b>Purpose:</b> walk through each change: the problem, the fix and the evidence.<br><b>Agenda:</b> per change: problem · change · evidence (tests, measurements) · effect on users</p>
+<div class="empty">One slide per merged change, each with why it matters and a link to its pull request.</div>
+</article>
+
+<article class="scene" id="retro">
+<div class="mono">16:30 · Retro</div><h2>Retro</h2>
+<p class="agenda"><b>Purpose:</b> look at how the work was done, and keep the practices worth repeating.<br><b>Agenda:</b> practices that worked · trade-offs made · questions the record leaves open · one practice to carry forward</p>
+<div class="empty">Drawn only from what the record shows. It describes the work and never scores people.</div>
+</article>
+
+<article class="scene" id="close">
+<div class="mono">17:00 · Head home</div><h2>Head home</h2>
+<p class="agenda"><b>Purpose:</b> the day in summary, with links.</p>
+<div class="empty">A short summary of the day, with every change linked.</div>
+</article>
+
+<section class="info">
+<h3>Projects</h3>
+<p>None yet. A project appears here only after its maintainers say yes. Saying yes is permission to publish, not an endorsement of nemawashi.</p>
+</section>
+
+<section class="info">
+<h3>How every page is checked</h3>
+<ul>
+<li>Every statement is checked automatically against its pull request. Pages that fail a check are not published.</li>
+<li>No names or usernames appear on any page, only areas of the code and roles.</li>
+<li>A qualified person reviews samples daily.</li>
+<li>The meetings and their times are imagined. The changes, numbers and gaps are real.</li>
+</ul>
+</section>
+</main>
+<footer><div class="wrap">Pages are written by AI (Claude, by Anthropic). nemawashi is made by GPU.io Ltd, UK. No cookies, no analytics, nothing loaded from other sites.<br>Contact, corrections or removal: divya.rathore.github+nemawashi@gmail.com</div></footer>
+</body>
+</html>
