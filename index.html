@@ -30,6 +30,16 @@ section.info h3{font-size:20px;margin:0 0 8px}
 ul{padding-left:20px}
 a{color:var(--accent)}
 footer{border-top:1px solid var(--rule);margin-top:48px;padding:20px 0 40px;color:var(--muted);font-size:14px}
+.ex{border:1px dashed var(--warn);border-radius:10px;padding:14px 16px;font-size:15px}
+.ex .tag{display:inline-block;font-family:ui-monospace,Consolas,monospace;font-size:12px;letter-spacing:.5px;text-transform:uppercase;color:var(--bg);background:var(--warn);border-radius:4px;padding:1px 7px;margin-bottom:8px}
+.ex p{margin:6px 0}.ex .pr{font-family:ui-monospace,Consolas,monospace;color:var(--accent)}
+.card{display:block;background:var(--panel);border:1px dashed var(--warn);border-radius:12px;padding:16px 18px;margin:12px 0}
+.roles button{font:inherit;color:var(--fg);background:none;border:1px solid var(--rule);border-radius:999px;padding:3px 12px;cursor:pointer}
+.roles button[aria-pressed="true"]{border-color:var(--fg)}
+.roles .hint{width:100%;font-size:13px}
+body.lens [data-r]{opacity:.35;padding-left:6px;transition:opacity .15s}
+body.lens.r-d [data-r~="d"],body.lens.r-e [data-r~="e"],body.lens.r-t [data-r~="t"]{opacity:1;box-shadow:-6px 0 0 -3px var(--hl)}
+body.r-d{--hl:var(--accent)}body.r-e{--hl:var(--ok)}body.r-t{--hl:var(--warn)}
 </style>
 </head>
 <body>
@@ -42,44 +52,48 @@ footer{border-top:1px solid var(--rule);margin-top:48px;padding:20px 0 40px;colo
 <nav class="clock" aria-label="The day">
 <a href="#arrive">09:25 Arrive</a><a href="#standup">09:30 Standup</a><a href="#demo">14:00 Demo</a><a href="#retro">16:30 Retro</a><a href="#close">17:00 Head home</a>
 </nav>
-<div class="roles"><span>Each day can be read as:</span>
-<span><span class="dot" style="background:var(--accent)"></span>Developer</span>
-<span><span class="dot" style="background:var(--ok)"></span>Engineering Manager</span>
-<span><span class="dot" style="background:var(--warn)"></span>Team Lead</span></div>
+<div class="roles" role="group" aria-label="Reading as"><span>Reading as:</span>
+<button data-role="d"><span class="dot" style="background:var(--accent)"></span>Developer</button>
+<button data-role="e"><span class="dot" style="background:var(--ok)"></span>Engineering Manager</button>
+<button data-role="t"><span class="dot" style="background:var(--warn)"></span>Team Lead</button>
+<span class="hint">Hover or tap a role to highlight what it reads first. The text never changes.</span></div>
 
 <article class="scene" id="arrive">
 <div class="mono">09:25 · Arrive</div><h2>Arrive</h2>
-<p class="agenda"><b>Purpose:</b> today’s merged work at a glance.</p>
-<div class="empty">Filled in from the project's merged pull requests, once its maintainers say yes.</div>
+<p data-r="t" class="agenda"><b>Purpose:</b> today’s merged work at a glance.</p>
+<div class="ex"><span class="tag">Example · sample lines, not a real project</span><p data-r="">Six changes merged in this period, and this day tells all of them: two bug fixes, a faster image loader, a new test for the export path and two documentation updates.</p><p data-r="">On real pages, every change links to its pull request, and the coverage line says how many changes the day tells out of how many merged.</p></div>
 </article>
 
 <article class="scene" id="standup">
 <div class="mono">09:30 · Standup</div><h2>Standup</h2>
-<p class="agenda"><b>Purpose:</b> sync on what merged, what’s at risk and what’s next.<br><b>Agenda:</b> merged since last standup · risks and open questions · next up</p>
-<div class="empty">Voices by area of the code (never by person's name), and a choice of first tasks for a newcomer.</div>
+<p data-r="t" class="agenda"><b>Purpose:</b> sync on what merged, what’s at risk and what’s next.<br><b>Agenda:</b> merged since last standup · risks and open questions · next up</p>
+<div class="ex"><span class="tag">Example · sample lines, not a real project</span><p data-r="d"><b>Image I/O:</b> the loader now reads large files in chunks, so memory stays flat <span class="pr">#123</span>.</p><p data-r="d"><b>Export:</b> a new test covers the path that failed last week <span class="pr">#124</span>.</p><p data-r="d e"><b>Something to watch:</b> the loader change states no measurement on small files.</p><p data-r="">Voices speak for areas of the code, never for named people.</p></div>
 </article>
 
 <article class="scene" id="demo">
 <div class="mono">14:00 · Demo</div><h2>Demo</h2>
-<p class="agenda"><b>Purpose:</b> walk through each change: the problem, the fix and the evidence.<br><b>Agenda:</b> per change: problem · change · evidence (tests, measurements) · effect on users</p>
-<div class="empty">One slide per merged change, each with why it matters and a link to its pull request.</div>
+<p data-r="t" class="agenda"><b>Purpose:</b> walk through each change: the problem, the fix and the evidence.<br><b>Agenda:</b> per change: problem · change · evidence (tests, measurements) · effect on users</p>
+<div class="ex"><span class="tag">Example · sample lines, not a real project</span><p data-r="d"><b>Problem:</b> opening a very large image used all available memory.</p><p data-r="d"><b>Change:</b> read the file in chunks <span class="pr">#123</span>.</p><p data-r="d"><b>Evidence:</b> the pull request reports a test on one large file.</p><p data-r="e"><b>Why it matters:</b> users on small machines can open large files.</p></div>
 </article>
 
 <article class="scene" id="retro">
 <div class="mono">16:30 · Retro</div><h2>Retro</h2>
-<p class="agenda"><b>Purpose:</b> look at how the work was done, and keep the practices worth repeating.<br><b>Agenda:</b> practices that worked · trade-offs made · questions the record leaves open · one practice to carry forward</p>
-<div class="empty">Drawn only from what the record shows. It describes the work and never scores people.</div>
+<p data-r="t" class="agenda"><b>Purpose:</b> look at how the work was done, and keep the practices worth repeating.<br><b>Agenda:</b> practices that worked · trade-offs made · questions the record leaves open · one practice to carry forward</p>
+<div class="ex"><span class="tag">Example · sample lines, not a real project</span><p data-r="e"><b>Practice that worked:</b> 4 of 6 changes described how they were tested.</p><p data-r="t"><b>Question the record leaves open:</b> was the loader measured on small files?</p><p data-r="e"><b>One practice to carry forward:</b> state the measurement next to every speed change.</p><p data-r="">Drawn only from the record. It describes the work and never scores people.</p></div>
 </article>
 
 <article class="scene" id="close">
 <div class="mono">17:00 · Head home</div><h2>Head home</h2>
-<p class="agenda"><b>Purpose:</b> the day in summary, with links.</p>
-<div class="empty">A short summary of the day, with every change linked.</div>
+<p data-r="t" class="agenda"><b>Purpose:</b> the day in summary, with links.</p>
+<div class="ex"><span class="tag">Example · sample lines, not a real project</span><p data-r="t">A steadier image loader, a test that guards the export path, and clearer documentation. One open question on small-file speed.</p></div>
 </article>
 
 <section class="info">
 <h3>Projects</h3>
-<p>None yet. A project appears here only after its maintainers say yes. Saying yes is permission to publish, not an endorsement of nemawashi.</p>
+<div class="card"><span class="mono" style="color:var(--warn)">Example card</span>
+<p style="margin:6px 0"><b>Project name</b> · one day of merged pull requests · standup, demo, retro</p>
+<p style="margin:0;color:var(--muted);font-size:15px">Shown when maintainers say yes.</p></div>
+<p>No projects yet. A project appears here only after its maintainers say yes. Saying yes is permission to publish, not an endorsement of nemawashi.</p>
 </section>
 
 <section class="info">
@@ -87,11 +101,18 @@ footer{border-top:1px solid var(--rule);margin-top:48px;padding:20px 0 40px;colo
 <ul>
 <li>Every statement is checked automatically against its pull request. Pages that fail a check are not published.</li>
 <li>No names or usernames appear on any page, only areas of the code and roles.</li>
-<li>A qualified person reviews samples daily.</li>
-<li>The meetings and their times are imagined. The changes, numbers and gaps are real.</li>
+<li>A person reads samples regularly.</li>
+<li>The meetings and their times are imagined. On real pages, the changes, numbers and gaps are real. The example lines on this page are samples, not a real project.</li>
 </ul>
 </section>
 </main>
 <footer><div class="wrap">Pages are written by AI (Claude, by Anthropic). nemawashi is made by GPU.io Ltd, UK. No cookies, no analytics, nothing loaded from other sites.<br>Contact, corrections or removal: divya.rathore.github+nemawashi@gmail.com</div></footer>
+<script>
+(()=>{const b=document.body,btns=[...document.querySelectorAll('.roles button')];let pinned='';
+const show=r=>{b.classList.remove('lens','r-d','r-e','r-t');if(r)b.classList.add('lens','r-'+r);btns.forEach(x=>x.setAttribute('aria-pressed',x.dataset.role===pinned))};
+btns.forEach(x=>{x.addEventListener('mouseenter',()=>show(x.dataset.role));x.addEventListener('mouseleave',()=>show(pinned));
+x.addEventListener('click',()=>{pinned=pinned===x.dataset.role?'':x.dataset.role;show(pinned);
+if(pinned){const f=document.querySelector('[data-r~="'+pinned+'"]');f&&f.scrollIntoView({behavior:'smooth',block:'center'})}})});show('')})();
+</script>
 </body>
 </html>
